@@ -27,7 +27,7 @@ body { margin: 0; padding: 0 1.25rem 4rem; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--rule); }
 a:hover { text-decoration-color: var(--blue); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.nowrap, time { white-space: nowrap; }
+.nowrap, time, footer a { white-space: nowrap; }
 
 /* reading progress: pure CSS, inert where scroll timelines are unsupported */
 .progress { position: fixed; inset: 0 0 auto; height: 2px; background: var(--blue); transform-origin: 0 50%; transform: scaleX(0); z-index: 1; }

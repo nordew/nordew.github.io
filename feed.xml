@@ -4,7 +4,7 @@
   <title>Nordew</title>
   <link>https://nordew.github.io/</link>
   <atom:link href="https://nordew.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Essays and notes by Roman on software, systems and the slow parts of the work.</description>
+  <description>Essays and notes by Roman on software, systems and other forms of controlled danger.</description>
   <language>en</language>
 
   <!-- newest first; copy an <item>, change all five fields -->
@@ -13,14 +13,14 @@
     <link>https://nordew.github.io/articles/the-last-twenty-percent.html</link>
     <guid>https://nordew.github.io/articles/the-last-twenty-percent.html</guid>
     <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
-    <description>Why a team at eighty percent capacity is much further than twenty percent away from trouble.</description>
+    <description>Whoever fills every hour has sold the one thing that cannot be bought back. A queue knows the price to the decimal.</description>
   </item>
   <item>
-    <title>Why this site is plain HTML</title>
+    <title>The virtue of owning very little</title>
     <link>https://nordew.github.io/articles/why-plain-html.html</link>
     <guid>https://nordew.github.io/articles/why-plain-html.html</guid>
     <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
-    <description>A site that will still open in twenty years needs fewer parts than you think.</description>
+    <description>Everything you depend on is a hostage. This site was arranged to have almost none.</description>
   </item>
 </channel>
 </rss>
