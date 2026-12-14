@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last twenty percent, Nordew</title>
+<meta name="description" content="Why a team at eighty percent capacity is much further than twenty percent away from trouble.">
+<link rel="preload" href="/assets/fonts/news-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Nordew" href="/feed.xml">
+<script src="/assets/figures/queue-sim.js" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="wordmark" href="/">Nordew</a>
+  <nav aria-label="Site">
+    <a href="/essays/">Essays</a>
+    <a href="/systems/" aria-current="true">Systems</a>
+    <a href="/notes/">Notes</a>
+    <a href="/reading/">Reading</a>
+    <a href="/about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <header class="title">
+    <h1>The last twenty percent</h1>
+    <p class="dek">Why a team at eighty percent capacity is much further than twenty percent away from trouble.</p>
+    <p class="filed"><time datetime="2026-12-14">14 December 2026</time>, in <a href="/systems/">Systems</a></p>
+  </header>
+
+  <p class="lede">Every planning meeting I have sat in treats capacity like a glass of water. Eighty percent full means room for twenty percent more. Pour it in, the glass gets fuller, and nothing strange happens until it overflows.</p>
+  <p>Queues behave differently. A queue is a promise that work will wait its turn, and the length of that wait grows with how busy you are along a curve, roughly as <span class="nowrap">1&thinsp;/&thinsp;(1&minus;&rho;)</span>, where &rho; is utilization: the share of time the server, the engineer or the barista is occupied.</p>
+  <p>At half load, a new task waits about as long as the work itself takes. At eighty percent it waits four times as long. At ninety, nine times. At ninety-five, nineteen. The last twenty percent of capacity costs more than the first eighty combined.</p>
+
+  <h2>Where the curve bends</h2>
+  <p>Below is the textbook single-server queue running live: random arrivals, one worker, random service times. Real systems are lumpier, which makes the curve worse.<sup><a href="#n1" id="r1">1</a></sup> Move the slider and watch the line form.</p>
+
+  <figure aria-labelledby="qcap">
+    <svg class="queue" viewBox="0 0 520 96" role="img" aria-label="Animated queue of tasks waiting for one worker">
+      <line x1="470" y1="18" x2="470" y2="78" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="470" y="94" text-anchor="middle" font-style="italic" font-size="15" fill="var(--ink-soft)">worker</text>
+      <g id="dots"></g>
+      <text id="overflow" x="6" y="52" font-size="13" font-style="italic" fill="var(--blue)"></text>
+    </svg>
+    <div class="controls">
+      <label for="rho">How busy the worker is</label>
+      <input id="rho" type="range" min="30" max="95" value="80" step="1">
+      <output id="rhoOut" for="rho">80%</output>
+      <button id="pause" type="button">Pause</button>
+    </div>
+    <dl class="stats">
+      <div><dt>In line now</dt><dd id="inLine">0</dd></div>
+      <div><dt>Measured wait</dt><dd id="measured">&ndash;</dd></div>
+      <div class="theory"><dt>Theory says</dt><dd id="theory">4.0&times;</dd></div>
+    </dl>
+    <figcaption id="qcap">Each dot is a task. Waits are measured in multiples of one task&rsquo;s average length. The measured number drifts around the theory as tasks pass through.</figcaption>
+  </figure>
+
+  <p>Nothing on that curve is dramatic until it suddenly is, and that is the trap. Dashboards show utilization as a calm percentage, and a calm percentage invites you to fill it.</p>
+
+  <h2>What I do instead</h2>
+  <p>I plan to seventy percent and treat the remaining thirty as the system&rsquo;s breathing room. Slack is what lets an urgent bug get fixed today instead of next sprint. It is also where the interesting work tends to happen, because nobody schedules curiosity.</p>
+  <p>When someone asks why the team is not fully booked, I show them this curve. It settles the argument faster than any slide about burnout.<sup><a href="#n2" id="r2">2</a></sup></p>
+  <p class="coda">Leave the glass a little empty. You will need the space.</p>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 class="end-h" id="notes-h">Notes</h2>
+    <ol>
+      <li id="n1">Kingman&rsquo;s formula generalizes this: the wait also scales with how variable arrivals and service are. Uneven work bends the curve earlier. <a href="#r1" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+      <li id="n2">The same holds for connection pools, CPU and disk. A database at ninety percent CPU has a latency problem waiting for its next traffic spike. <a href="#r2" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+    </ol>
+  </section>
+
+  <p class="filed-foot">Filed under Systems. <a href="/systems/">Everything in Systems</a>.</p>
+</article>
+</main>
+
+<footer>Nordew, written in plain HTML. <a href="/feed.xml">RSS feed</a>.</footer>
+</body>
+</html>

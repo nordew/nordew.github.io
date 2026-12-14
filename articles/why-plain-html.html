@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why this site is plain HTML, Nordew</title>
+<meta name="description" content="A site that will still open in twenty years needs fewer parts than you think.">
+<link rel="preload" href="/assets/fonts/news-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Nordew" href="/feed.xml">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="wordmark" href="/">Nordew</a>
+  <nav aria-label="Site">
+    <a href="/essays/">Essays</a>
+    <a href="/systems/">Systems</a>
+    <a href="/notes/" aria-current="true">Notes</a>
+    <a href="/reading/">Reading</a>
+    <a href="/about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <header class="title">
+    <h1>Why this site is plain HTML</h1>
+    <p class="dek">A site that will still open in twenty years needs fewer parts than you think.</p>
+    <p class="filed"><time datetime="2026-12-12">12 December 2026</time>, in <a href="/notes/">Notes</a></p>
+  </header>
+
+  <p class="lede">Every page here is a file written by hand. There is one stylesheet, two font files and no build step. Publishing means copying a file, changing the words and pushing.</p>
+  <p>Hosted platforms close, static site generators break between major versions, and themes stop compiling. A folder of HTML files has none of those failure modes, and any browser from the last decade can open it.</p>
+
+  <h2>What it costs</h2>
+  <p>Some repetition. The header is copied into every page, and adding an article means adding an entry by hand in three places.<sup><a href="#n1" id="r1">1</a></sup> I would rather spend those minutes than inherit a toolchain.</p>
+  <p>Pages without a chart or a small interactive figure ship no JavaScript at all. The ones that do load a single file written for that page, and nothing else.</p>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 class="end-h" id="notes-h">Notes</h2>
+    <ol>
+      <li id="n1">The home page, the category page and the RSS feed. At one article a week that is a few minutes of work, less than updating a single dependency. <a href="#r1" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+    </ol>
+  </section>
+
+  <p class="filed-foot">Filed under Notes. <a href="/notes/">Everything in Notes</a>.</p>
+</article>
+</main>
+
+<footer>Nordew, written in plain HTML. <a href="/feed.xml">RSS feed</a>.</footer>
+</body>
+</html>

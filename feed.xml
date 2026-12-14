@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Nordew</title>
+  <link>https://nordew.github.io/</link>
+  <atom:link href="https://nordew.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Essays and notes by Roman on software, systems and the slow parts of the work.</description>
+  <language>en</language>
+
+  <!-- newest first; copy an <item>, change all five fields -->
+  <item>
+    <title>The last twenty percent</title>
+    <link>https://nordew.github.io/articles/the-last-twenty-percent.html</link>
+    <guid>https://nordew.github.io/articles/the-last-twenty-percent.html</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Why a team at eighty percent capacity is much further than twenty percent away from trouble.</description>
+  </item>
+  <item>
+    <title>Why this site is plain HTML</title>
+    <link>https://nordew.github.io/articles/why-plain-html.html</link>
+    <guid>https://nordew.github.io/articles/why-plain-html.html</guid>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+    <description>A site that will still open in twenty years needs fewer parts than you think.</description>
+  </item>
+</channel>
+</rss>
