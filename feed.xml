@@ -8,19 +8,5 @@
   <language>en</language>
 
   <!-- newest first; copy an <item>, change all five fields -->
-  <item>
-    <title>The last twenty percent</title>
-    <link>https://nordew.github.io/articles/the-last-twenty-percent.html</link>
-    <guid>https://nordew.github.io/articles/the-last-twenty-percent.html</guid>
-    <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
-    <description>Whoever fills every hour has sold the one thing that cannot be bought back. A queue knows the price to the decimal.</description>
-  </item>
-  <item>
-    <title>The virtue of owning very little</title>
-    <link>https://nordew.github.io/articles/why-plain-html.html</link>
-    <guid>https://nordew.github.io/articles/why-plain-html.html</guid>
-    <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
-    <description>Everything you depend on is a hostage. This site was arranged to have almost none.</description>
-  </item>
 </channel>
 </rss>
