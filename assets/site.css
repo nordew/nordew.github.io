@@ -8,7 +8,7 @@
   --ink-soft: #6c6350;
   --blue: #26387f;
   --rule: #d2c5a3;
-  --measure: 31rem;
+  --measure: 36rem;
 }
 * { box-sizing: border-box; }
 html {
@@ -45,7 +45,7 @@ a:hover { text-decoration-color: var(--blue); }
 
 /* title block: the one orchestrated moment, the title settles its weight on load */
 main { max-width: var(--measure); margin: 0 auto; }
-.title { text-align: center; margin: clamp(4rem, 14vw, 8.5rem) calc(50% - min(50vw - 1.25rem, 23rem)) 3.25rem; }
+.title { text-align: center; margin: clamp(4rem, 14vw, 8.5rem) calc(50% - min(50vw - 1.25rem, 26rem)) 3.25rem; }
 h1 {
   font-weight: 300; font-size: clamp(3rem, 11vw, 6.75rem); line-height: .95; letter-spacing: -.02em;
   margin: 0; text-wrap: balance;
@@ -58,7 +58,7 @@ h1 {
   to { font-variation-settings: "wght" 300; letter-spacing: -.02em; }
 }
 .title p { text-align: center; text-indent: 0; }
-.dek { font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--ink-soft); margin: 1.5rem auto .75rem; max-width: 26rem; text-wrap: balance; }
+.dek { font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--ink-soft); margin: 1.5rem auto .75rem; max-width: 30rem; text-wrap: balance; }
 .filed { font-size: .95rem; color: var(--ink-soft); margin: 0; }
 
 /* running text: justified book setting, indents instead of gaps */
@@ -86,7 +86,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .8em; 
 footer { text-align: center; margin-top: 4rem; font-size: .95rem; color: var(--ink-soft); font-style: italic; }
 
 /* lists of writing: home and category pages */
-.intro { font-style: italic; font-size: 1.45rem; line-height: 1.4; text-align: center; color: var(--ink-soft); margin: clamp(4rem, 12vw, 7rem) auto 3.5rem; max-width: 27rem; text-wrap: balance; }
+.intro { font-style: italic; font-size: 1.45rem; line-height: 1.4; text-align: center; color: var(--ink-soft); margin: clamp(4rem, 12vw, 7rem) auto 3.5rem; max-width: 31rem; text-wrap: balance; }
 .list-h { font-size: 1.05rem; font-style: italic; font-weight: 400; color: var(--ink-soft); text-align: center; margin: 0 0 1.5rem; }
 .entries { list-style: none; margin: 0; padding: 0; text-align: center; }
 .entries li { margin: 0 0 2.25rem; }
