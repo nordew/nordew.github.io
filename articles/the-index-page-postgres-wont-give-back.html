@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The index page Postgres deleted but won&rsquo;t give back, Nordew</title>
+<meta name="description" content="One open snapshot, and a primary key index that nearly doubled with no dead rows left to blame.">
+<link rel="preload" href="/assets/fonts/news-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/news-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="alternate" type="application/rss+xml" title="Nordew" href="/feed.xml">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="wordmark" href="/">Nordew</a>
+  <nav aria-label="Site">
+    <a href="/essays/">Essays</a>
+    <a href="/systems/" aria-current="true">Systems</a>
+    <a href="/notes/">Notes</a>
+    <a href="/reading/">Reading</a>
+    <a href="/about.html">About</a>
+  </nav>
+</header>
+
+<main class="page">
+<article>
+  <header class="title">
+    <h1>The index page Postgres deleted but won&rsquo;t give back</h1>
+    <p class="dek">One open snapshot, and a primary key index that nearly doubled with no dead rows left to blame.</p>
+    <p class="filed"><time datetime="2026-12-17">17 December 2026</time>, in <a href="/systems/">Systems</a></p>
+  </header>
+
+  <p class="lede">I put 3 million rows in an outbox-style table on Postgres 17, deleted 2.9 million, ran VACUUM twice, and inserted 2.7 million more. Then I did it again with one extra session open: a single snapshot, taken after the delete, that had never touched the table.</p>
+
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Heap</th><th scope="col">Primary key index</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">No open snapshot</th><td>266 MB</td><td>64 MB</td></tr>
+      <tr><th scope="row">One open snapshot</th><td>266 MB</td><td>122 MB</td></tr>
+    </tbody>
+  </table>
+
+  <p>The usual explanation is that old snapshots keep dead rows alive. Here VACUUM removed all 2.9 million in both runs, and the heap was reused in both. Only the index grew.</p>
+  <p>The reason is in how Postgres reads a B-tree. A search descends without holding locks between levels: it reads a child&rsquo;s block number from the parent, lets go of the parent, then visits the child. In that gap the child can split and the key can move. Lehman and Yao&rsquo;s fix from 1981 was to give every page a link to its right neighbour. If the key is past the end of this page, step right until you find it.</p>
+  <p>That rescue only works in one direction. Suppose VACUUM deletes an empty page on the left of the index and Postgres immediately reuses it for new ids on the far right. A search still holding the old block number now lands far beyond its key. Stepping right can&rsquo;t bring it back, so it reports that an existing row doesn&rsquo;t exist.</p>
+  <p>So a deleted page stays as a tombstone, with its links intact. Postgres stamps it with the next transaction ID and reuses it only when no running transaction or snapshot is old enough to matter. Postgres doesn&rsquo;t track who is actually holding a pointer to the page, so my unrelated session blocked all of them. The <a href="https://github.com/postgres/postgres/blob/REL_17_STABLE/src/backend/access/nbtree/README">source README</a> calls the rule &ldquo;overly strong, but is simple to implement within Postgres&rdquo;.</p>
+  <p><code>VACUUM VERBOSE</code> shows it directly:</p>
+
+<pre><code>pages: 8228 in total, 0 newly deleted,
+       7950 currently deleted, 0 reusable</code></pre>
+
+  <p>In production, the same old transaction usually holds back dead rows too, and that often hurts more. But if your dead row count looks fine and a queue table&rsquo;s index keeps growing, compare those last two numbers. If the gap persists across vacuums, find the oldest transaction:</p>
+
+<pre><code>SELECT pid, state, xact_start,
+       backend_xid, backend_xmin
+FROM pg_stat_activity
+WHERE backend_xid IS NOT NULL
+   OR backend_xmin IS NOT NULL
+ORDER BY greatest(age(backend_xid),
+                  age(backend_xmin)) DESC;</code></pre>
+
+  <p>My blocker was an idle REPEATABLE READ transaction. An idle READ COMMITTED one that had written nothing held no snapshot, and the index stayed at 64 MB.</p>
+  <p>Once the blocker ends, the next VACUUM can free the pages for reuse. The file stays at 122 MB, though, and getting that space back takes <code>REINDEX INDEX CONCURRENTLY</code>, which brought mine down to 60 MB.</p>
+  <p>Lock-free descent makes every read cheaper, and the bill arrives as pages you have deleted and can&rsquo;t use.</p>
+
+  <p class="filed-foot">Filed under Systems. <a href="/systems/">Everything in Systems</a>.</p>
+</article>
+</main>
+
+<footer>Nordew, written by hand in plain HTML. <a href="/feed.xml">RSS feed</a>.</footer>
+</body>
+</html>

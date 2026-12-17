@@ -73,6 +73,11 @@ article h2 { font-weight: 400; font-size: 1.6rem; text-align: center; margin: 2.
 sup a { text-decoration: none; color: var(--blue); font-size: .7em; padding: 0 .1em; font-variant-numeric: lining-nums; }
 blockquote { margin: 1.5rem 1.4em; font-style: italic; }
 code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .8em; }
+pre { margin: 1.5rem 0; padding: .9rem 0; border-block: 1px solid var(--rule); overflow-x: auto; line-height: 1.45; }
+table { width: 100%; margin: 1.75rem 0; border-collapse: collapse; font-size: 1.05rem; font-variant-numeric: lining-nums tabular-nums; }
+th, td { padding: .45rem 0 .45rem .75rem; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; }
+th:first-child { padding-left: 0; text-align: left; }
+thead th { font-style: italic; color: var(--ink-soft); }
 .coda { text-align: center; text-indent: 0 !important; font-style: italic; margin-top: 2.25rem; }
 
 /* end matter */

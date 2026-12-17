@@ -8,5 +8,12 @@
   <language>en</language>
 
   <!-- newest first; copy an <item>, change all five fields -->
+  <item>
+    <title>The index page Postgres deleted but won't give back</title>
+    <link>https://nordew.github.io/articles/the-index-page-postgres-wont-give-back.html</link>
+    <guid>https://nordew.github.io/articles/the-index-page-postgres-wont-give-back.html</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 +0000</pubDate>
+    <description>One open snapshot, and a primary key index that nearly doubled with no dead rows left to blame.</description>
+  </item>
 </channel>
 </rss>
